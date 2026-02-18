@@ -1,0 +1,116 @@
+openapi: 3.0.0
+info:
+  title: Todo API
+  description: Πλήρης τεκμηρίωση για το Todo API σύμφωνα με την εκφώνηση.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []
+
+paths:
+  /signup:
+    post:
+      summary: Signup
+      security: []
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login
+      security: []
+      responses:
+        '200':
+          description: OK
+  /auth/logout:
+    get:
+      summary: Logout
+      responses:
+        '200':
+          description: OK
+
+  /todos:
+    get:
+      summary: List all todos and todo items
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Create a new todo
+      responses:
+        '201':
+          description: Created
+
+  /todos/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Get a todo
+      responses:
+        '200':
+          description: OK
+    put:
+      summary: Update a todo
+      responses:
+        '204':
+          description: No Content
+    delete:
+      summary: Delete a todo and its items
+      responses:
+        '204':
+          description: No Content
+
+  /todos/{id}/items:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+    post:
+      summary: Create a new todo item
+      responses:
+        '201':
+          description: Created
+
+  /todos/{id}/items/{iid}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: iid
+        in: path
+        required: true
+        schema:
+          type: integer
+    get:
+      summary: Get a todo item
+      responses:
+        '200':
+          description: OK
+    put:
+      summary: Update a todo item
+      responses:
+        '204':
+          description: No Content
+    delete:
+      summary: Delete a todo item
+      responses:
+        '204':
+          description: No Content
