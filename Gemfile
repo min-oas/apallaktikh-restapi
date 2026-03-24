@@ -53,7 +53,7 @@ end
 
 # JSON Web Tokens)
 gem 'jwt'
-gem 'bcrypt', '~> 3.1.7'
+gem 'bcrypt', '~> 3.1.22'
 
 gem 'rack-cors'
 
